@@ -1,6 +1,6 @@
 # Estou aqui — Regras de negócio
 
-O sistema registra o comparecimento a atividades. Conforme a configuração da atividade, o registro serve para contar presenças ou para identificar participantes e validar sua presença por e-mail. O Estou Aqui apura o direito ao certificado e encaminha os destinatários elegíveis ao Certificados MultiRio. A emissão e o envio do certificado ao titular são de responsabilidade exclusiva do Certificados MultiRio.
+O sistema registra o comparecimento a atividades. Conforme a configuração da atividade, o registro serve para contar presenças ou para identificar participantes e validar sua presença por e-mail. O Estou Aqui apura o direito ao certificado. O Certificados MultiRio é responsável pela emissão e pelo envio ao titular.
 
 ## 1. Regras consolidadas
 
@@ -23,7 +23,7 @@ Por exemplo, a Oficina de Fotografia oferecida das 9h às 11h e das 14h às 16h 
 
 ### Área administrativa e relatórios de presença
 
-O sistema exige login para acessar a área administrativa na rota `/administrador`. Todas as contas administrativas têm acesso a todas as funções, inclusive à gestão de contas e aos relatórios com dados identificados. Nenhuma página pública, inclusive de confirmação ou erro, deve mencionar ou oferecer acesso à administração. Nessa área, o organizador cadastra eventos e atividades e consulta relatórios de presença em dois níveis.
+O sistema deve oferecer uma área administrativa autenticada na rota `/administrador`. Nenhuma página pública, inclusive de confirmação ou erro, deve mencionar ou oferecer acesso à administração. Nessa área, o organizador cadastra eventos e atividades e consulta relatórios de presença em dois níveis.
 
 | Relatório | Abrangência |
 | --- | --- |
@@ -60,8 +60,6 @@ A leitura do código abre a página de presença. A marcação ocorre quando a p
 
 A configuração permite seis combinações. A obrigatoriedade da resposta estatística ainda precisa ser definida.
 
-Nas modalidades identificada e certificada, o organizador configura o prazo de confirmação por e-mail em horas no cadastro da atividade. O prazo começa no envio do formulário de presença e o valor padrão é de 24 horas. A confirmação pode ocorrer após o fechamento da janela de marcação da sessão, desde que esteja dentro desse prazo.
-
 ### Certificação automática por presença
 
 O certificado do evento é configurado independentemente da modalidade das atividades. Na atividade, as configurações de certificado próprio só podem existir na modalidade Presença certificada. Essa restrição vale tanto para a interface quanto para os dados salvos. Antes de abrir as presenças, vincula cada certificado ao código de um modelo do Certificados MultiRio e associa os campos variáveis do modelo aos dados disponíveis. Cada oferta que deva gerar um certificado distinto precisa de modelo próprio, pois o emissor identifica o destinatário pelo par modelo e e-mail.
@@ -77,7 +75,7 @@ O Estou Aqui verifica os dois critérios a cada confirmação válida, inclusive
 
 ### Integração com o Certificados MultiRio
 
-O contrato atual, verificado em `certificadosmultirio/routes/api.php`, `ImportacaoApiController` e `CadastroDestinatarios`, recebe **um destinatário por requisição** em `POST /api/v1/destinatarios/importar`, com `Content-Type: application/json` e `Authorization: Bearer <chave_do_modelo>`. O servidor do Estou Aqui usa a chave vinculada ao modelo indicado em `modelo_codigo`, inclusive quando vários modelos pertencem ao mesmo projeto. O corpo abaixo exemplifica um modelo que exige o campo variável fictício `atividade`. Usar as chaves exatas do modelo, no mesmo nível de nome e e-mail. O modelo deve ter uma área de QR Code salva no editor.
+O contrato atual, verificado em `certificadosmultirio/routes/api.php`, `ImportacaoApiController` e `CadastroDestinatarios`, recebe **um destinatário por requisição** em `POST /api/v1/destinatarios/importar`, com `Content-Type: application/json` e `Authorization: Bearer <chave>`. O servidor do Estou Aqui usa uma chave autorizada para o projeto do modelo. O corpo abaixo exemplifica um modelo que exige o campo variável fictício `atividade`. Usar as chaves exatas do modelo, no mesmo nível de nome e e-mail. O modelo deve ter uma área de QR Code salva no editor.
 
 ```json
 {
@@ -94,12 +92,12 @@ O contrato atual, verificado em `certificadosmultirio/routes/api.php`, `Importac
 | --- | --- |
 | 201, incluído, ou 200, existente com os mesmos dados | Registrar destinatário aceito. O 200 também confirma uma tentativa anterior cuja resposta se perdeu. |
 | 409, divergência | Encaminhar para revisão os dados conflitantes do mesmo e-mail no modelo. |
-| 401 | Verificar se a chave foi enviada, é válida, está ativa e está vinculada a um modelo. |
-| 404 | Conferir se `modelo_codigo` corresponde ao modelo da chave enviada. |
-| 400 ou 422 | Exibir a pendência ao organizador. Corrigir, conforme o retorno, o formato da requisição, os campos ou a área de QR Code antes de tentar novamente. |
+| 400, 401, 404 ou 422 | Exibir a pendência ao organizador. Corrigir, conforme o retorno, o formato, a credencial, o modelo ou os campos e a área de QR Code antes de tentar novamente. |
 | Falha de comunicação ou erro temporário do servidor | Manter a solicitação pendente e repetir a mesma importação com intervalo entre tentativas. |
 
-O fluxo do Estou Aqui termina no cadastro do destinatário no Certificados MultiRio. No relatório administrativo da atividade ou do evento, distinguir elegibilidade, importação aceita e pendência de importação com motivo. Guardar modelo, participante, data e resultado das tentativas para conciliação. A chave de API fica restrita ao servidor.
+**Dependência para emissão automática.** A API atual termina no cadastro do destinatário. A emissão e o envio existentes são acionados por rotas administrativas. Para completar o fluxo, o Certificados MultiRio deverá oferecer processamento automático autorizado para os destinatários dessa integração e informar o resultado por certificado. A emissão deve aceitar repetição da solicitação sem gerar outro certificado. Se apenas o envio falhar, repetir a entrega do certificado já emitido.
+
+No relatório administrativo da atividade ou do evento, distinguir elegibilidade, importação aceita, emissão confirmada, envio confirmado e pendência com motivo. Só marcar emissão ou envio quando o emissor confirmar a respectiva etapa. Guardar modelo, participante, data e resultado das tentativas para conciliação. A chave de API fica restrita ao servidor.
 
 ## 2. Brechas e regras propostas para aprovação
 
@@ -110,13 +108,13 @@ As propostas abaixo orientam as decisões de produto. Só passam a integrar as r
 | Unidade de contagem | Uma pessoa pode comparecer a duas sessões da mesma atividade. | Vincular cada registro à sessão. Somar as presenças das sessões para mostrar o total de comparecimentos da atividade. Em sessões identificadas, apurar participantes distintos separadamente, pelo e-mail validado. |
 | Repetição na modalidade simples | Dois cliques podem gerar duas marcações. Sem identificação, também é possível voltar ao formulário e registrar outra presença. | Fazer com que o reenvio da mesma operação conte uma vez. Apresentar o indicador como “presenças registradas”. A quantidade de pessoas únicas permanece indeterminada. |
 | Abertura e escolha da sessão | O prazo final está definido, mas falta decidir quando a marcação começa. Duas sessões podem estar abertas ao mesmo tempo. | Abrir no horário de início. Se houver duas sessões abertas da mesma atividade, mostrar as datas e os horários para a pessoa escolher. Se nenhuma estiver aberta, informar isso na página acessada. |
-| Encerramento da marcação | A pessoa pode abrir o formulário dentro do prazo e enviá-lo depois. | Conferir o horário no envio, usando o mesmo critério nos dois acessos. Aceitar o envio até o instante limite, inclusive. |
+| Encerramento da marcação | A pessoa pode abrir o formulário dentro do prazo e enviá-lo depois. | Conferir o horário no envio, usando o mesmo critério nos dois acessos. Aceitar o envio até o instante limite, inclusive. O prazo para confirmar o e-mail de um registro já enviado deve ser tratado separadamente. |
 | Comprovação de comparecimento | Uma pessoa pode receber o link fora do local. A confirmação por e-mail demonstra acesso à caixa postal, mas sozinha não comprova comparecimento físico. | Decidir se a divulgação do link no local é suficiente ou se a equipe precisa conferir a entrada. |
-| Validação por e-mail | Há diferença entre preencher o formulário e concluir a validação. Um endereço digitado errado impede a confirmação e a entrega. | Criar o registro como pendente. Contabilizar a presença identificada após a confirmação por link de uso único. Permitir correção e reenvio enquanto pendente, invalidando o link anterior. |
+| Validação por e-mail | Há diferença entre preencher o formulário e concluir a validação. Um endereço digitado errado impede a confirmação e a entrega. | Criar o registro como pendente. Contabilizar a presença identificada após a confirmação por link de uso único. Permitir correção e reenvio enquanto pendente, invalidando o link anterior. Definir um prazo de confirmação que permita validar depois do encerramento da sessão. |
 | Duplicidade identificada | A mesma pessoa pode reenviar o formulário, usar outro endereço ou compartilhar uma caixa postal. | Adotar uma presença confirmada por e-mail e sessão. Reenvios ou novos cliques na confirmação não aumentam a contagem. Decidir se participantes que compartilham endereço precisam de atendimento específico. |
 | Estatística | Exigir resposta pode impedir a marcação. Alterar opções durante a coleta pode distorcer o relatório. | Configurar a pergunta, as opções e a obrigatoriedade por atividade. Se a resposta for opcional, distinguir ausência de resposta de uma opção selecionada. Preservar o significado das respostas já recebidas e exibir resultados agregados. |
 | Alterações e cancelamentos | Trocar a modalidade depois da primeira presença deixa registros incompatíveis. Cancelar uma sessão pode tornar a meta de um evento impossível de atingir. | Preservar a configuração aplicada às presenças já registradas. Registrar o cancelamento e definir seu efeito no requisito do certificado antes de recalcular a elegibilidade. |
-| Dados pessoais e correções | A lista de presenças identificadas contém nomes e e-mails. Um erro de grafia pode seguir para o certificado. | Informar a finalidade da coleta, definir prazo de guarda e permitir revisão do nome antes do encaminhamento ao emissor. |
+| Dados pessoais e correções | A lista de presenças identificadas contém nomes e e-mails. Um erro de grafia pode seguir para o certificado. | Restringir o acesso nominal à equipe autorizada, informar a finalidade da coleta e definir prazo de guarda. Permitir revisão do nome antes do encaminhamento ao emissor e definir quem pode corrigir uma presença confirmada. |
 
 ## 3. Exemplo para validar a regra de certificação
 
@@ -125,7 +123,7 @@ Um evento reúne quatro atividades de presença identificada ou certificada e ex
 ## 4. Decisões prioritárias antes da implementação
 
 1. Como tratar o cancelamento de atividades ou sessões após a abertura, inclusive para certificados já emitidos?
-2. A marcação deve abrir no início de cada sessão?
+2. A marcação deve abrir no início de cada sessão? Qual será o prazo para confirmar por e-mail uma presença enviada dentro do horário permitido?
 3. Um e-mail poderá representar mais de uma pessoa na mesma sessão?
 4. Quem configurará a pergunta estatística e poderá torná-la obrigatória?
-5. Por quanto tempo os dados identificados serão mantidos e como será feita a revisão do nome antes do encaminhamento ao emissor?
+5. Quem poderá consultar ou corrigir registros identificados e por quanto tempo os dados serão mantidos?

@@ -158,7 +158,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-lg">
           <a href="../hub-prototipo/InicioPrototipo.html" class="flex items-center gap-gutter-sm" aria-label="Voltar ao início do protótipo">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAvk264qvbR1syztvHmXslUjwNp-jkiUaHX5z30h_JfdP8Fh-IS3OOPTpPSAbihy0Jx_6gk5Jci3f990IUbZU-kadS4MhYw7cMM_Z8TUZw8QiDaNdXSPxYpTlhkxGLJpM70wa6ShwMH9fs97y7hgsZ3pUuron5qSqSRtQ7r90VRIrGIsd0ppo16zKctYusBIZnqffWQlg7kJTkuNKM5fn2Ropkt1dO9qgRy0EDbiDGdAwh5uVhHzLLIEk" alt="Estou Aqui" class="h-8 w-auto object-contain">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMRFtae72Cvsij-PGvtsMZk_9GorwN7vDuO9T4L_SRodkRtRljj4R3V4wdxPDv6_YMkXoUTaGXxTb0z1oFcGgzZJZ0xow2a3koZHnkqeYxG8PGz03OxsSDAvIRG4ZjQoyRQjHttfYbA2bz3njT8JihIeWfAvboN5Mg56keKGvv8ilH6Cu_ukPOKEqeRxec-4UaoIiB5NF6x2nsRQ1EwhXEzD6Di2_uLoN-G2PSz8D16Fjf-upkqcjsEqg" alt="Estou Aqui" class="h-8 w-auto object-contain">
           </a>
           <nav aria-label="Navegação administrativa" class="hidden md:flex items-center gap-gutter-xs">
             <a href="../admin-eventos/EventosLista.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container text-light-primary font-label text-label-lg">
@@ -221,19 +221,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Dados básicos -->
         <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
           <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Dados do evento</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-            <label class="flex flex-col gap-gutter-xs md:col-span-2">
+          <div class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Título do evento</span>
               <input type="text" value="Semana MultiRio de Educação 2026" required class="w-full min-h-[44px] px-gutter-md rounded border border-light-outline bg-light-surface-container-lowest text-body-lg">
             </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Data de início</span>
-              <input type="text" value="15/10/2026" class="w-full min-h-[44px] px-gutter-md rounded border border-light-outline bg-light-surface-container-lowest text-body-lg tabular-nums">
-            </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Data de término</span>
-              <input type="text" value="17/10/2026" class="w-full min-h-[44px] px-gutter-md rounded border border-light-outline bg-light-surface-container-lowest text-body-lg tabular-nums">
-            </label>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
+              Eventos não possuem data de início ou término própria — as datas e horários são definidos nas atividades que o compõem.
+            </p>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Imagem ou logotipo do evento (opcional)</span>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low">
+                <img id="preview-img-evento" src="https://lh3.googleusercontent.com/aida/ALJJyrDt-1jNAiIWmtaLb-07Xa3KAohLKL997Z8mlkNrz-dH8PNeCniXAKGt2ukalwiH_iRBZlV1-ptHgA6lOsd_6gji0IdthtS8LxGnI6Zw8SZKr6FtmWZSHYP-7jM0mG2VLxQ_ypcA18YIhdNiSt-O6x1jSeSk8aTpURpdrx2fOMXSPWuE91_PvSW9FkJTf_g727wzXAdjhAu9WxMU6P78mst87HxQ6ANH8SsMyGU2Dl0cOktmSx6y4gt7OGuA9fIr9PY" alt="Prévia da imagem do evento" class="w-20 h-20 rounded-md border border-light-outline-variant object-cover bg-light-surface-container-lowest shrink-0">
+                <div class="flex flex-col gap-gutter-xs flex-1">
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Exibida junto ao card do evento na página pública para quem vai registrar presença.</span>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <label class="inline-flex items-center gap-1.5 min-h-[36px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container font-label text-label-md cursor-pointer">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+                      <span>Selecionar imagem</span>
+                      <input type="file" accept="image/*" class="sr-only" onchange="if(this.files &amp;&amp; this.files[0]){document.getElementById(&#39;preview-img-evento&#39;).classList.remove(&#39;hidden&#39;);}">
+                    </label>
+                    <button type="button" onclick="document.getElementById(&#39;preview-img-evento&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center gap-1 min-h-[36px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+                      <span>Remover / Ocultar</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

@@ -158,7 +158,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-lg">
           <a href="../hub-prototipo/InicioPrototipo.html" class="flex items-center gap-gutter-sm" aria-label="Voltar ao início do protótipo">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAvk264qvbR1syztvHmXslUjwNp-jkiUaHX5z30h_JfdP8Fh-IS3OOPTpPSAbihy0Jx_6gk5Jci3f990IUbZU-kadS4MhYw7cMM_Z8TUZw8QiDaNdXSPxYpTlhkxGLJpM70wa6ShwMH9fs97y7hgsZ3pUuron5qSqSRtQ7r90VRIrGIsd0ppo16zKctYusBIZnqffWQlg7kJTkuNKM5fn2Ropkt1dO9qgRy0EDbiDGdAwh5uVhHzLLIEk" alt="Estou Aqui" class="h-8 w-auto object-contain">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMRFtae72Cvsij-PGvtsMZk_9GorwN7vDuO9T4L_SRodkRtRljj4R3V4wdxPDv6_YMkXoUTaGXxTb0z1oFcGgzZJZ0xow2a3koZHnkqeYxG8PGz03OxsSDAvIRG4ZjQoyRQjHttfYbA2bz3njT8JihIeWfAvboN5Mg56keKGvv8ilH6Cu_ukPOKEqeRxec-4UaoIiB5NF6x2nsRQ1EwhXEzD6Di2_uLoN-G2PSz8D16Fjf-upkqcjsEqg" alt="Estou Aqui" class="h-8 w-auto object-contain">
           </a>
           <nav aria-label="Navegação administrativa" class="hidden md:flex items-center gap-gutter-xs">
             <a href="../admin-eventos/EventosLista.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
@@ -225,6 +225,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <option>Atividade independente (sem evento)</option>
               </select>
             </label>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Imagem ou logotipo da atividade (opcional)</span>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md p-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low">
+              <img id="preview-img-atividade" src="https://lh3.googleusercontent.com/aida/ALJJyrC3B3Hn-BqJLwgqFetAwyqREPnaldImRSob_qK8pP0sHD0WsVR-EgPECaX4JoPqAv8GE88loC8zzuVOyfERdKTn6eQMFiJWPMLXxINTxezckI_PczjxxUEnJa24z9WDWIDm_nb2nHi4lonPxwNMf10Zof--VtjPLKbu-BBjOLzoeIw4f_xSnv3RJr_ihgrfOoVl_BQU7DuzECadq5KWrbEZc7kmVFI86aj9dTM5GXJvLJTM4yJIYkKULlRPsXoQ46AQwgNcQ1k" alt="Prévia da imagem da atividade" class="w-20 h-20 rounded-md border border-light-outline-variant object-cover bg-light-surface-container-lowest shrink-0">
+              <div class="flex flex-col gap-gutter-xs flex-1">
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Exibida junto ao card da atividade para o participante no momento de registrar presença.</span>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <label class="inline-flex items-center gap-1.5 min-h-[36px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container font-label text-label-md cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+                    <span>Selecionar imagem</span>
+                    <input type="file" accept="image/*" class="sr-only" onchange="if(this.files &amp;&amp; this.files[0]){document.getElementById(&#39;preview-img-atividade&#39;).classList.remove(&#39;hidden&#39;);}">
+                  </label>
+                  <button type="button" onclick="document.getElementById(&#39;preview-img-atividade&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center gap-1 min-h-[36px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-md">
+                    <span>Remover / Ocultar</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="flex flex-col gap-gutter-sm pt-gutter-sm">

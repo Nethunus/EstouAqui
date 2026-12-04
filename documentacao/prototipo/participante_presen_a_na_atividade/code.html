@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Mobile-first Public Header -->
     <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-md mx-auto px-gutter-md h-14 flex items-center justify-between">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAvk264qvbR1syztvHmXslUjwNp-jkiUaHX5z30h_JfdP8Fh-IS3OOPTpPSAbihy0Jx_6gk5Jci3f990IUbZU-kadS4MhYw7cMM_Z8TUZw8QiDaNdXSPxYpTlhkxGLJpM70wa6ShwMH9fs97y7hgsZ3pUuron5qSqSRtQ7r90VRIrGIsd0ppo16zKctYusBIZnqffWQlg7kJTkuNKM5fn2Ropkt1dO9qgRy0EDbiDGdAwh5uVhHzLLIEk" alt="Estou Aqui — MultiRio" class="h-7 w-auto object-contain">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMRFtae72Cvsij-PGvtsMZk_9GorwN7vDuO9T4L_SRodkRtRljj4R3V4wdxPDv6_YMkXoUTaGXxTb0z1oFcGgzZJZ0xow2a3koZHnkqeYxG8PGz03OxsSDAvIRG4ZjQoyRQjHttfYbA2bz3njT8JihIeWfAvboN5Mg56keKGvv8ilH6Cu_ukPOKEqeRxec-4UaoIiB5NF6x2nsRQ1EwhXEzD6Di2_uLoN-G2PSz8D16Fjf-upkqcjsEqg" alt="Estou Aqui — MultiRio" class="h-7 w-auto object-contain">
         <a href="../participante-evento/AcessoEvento.html" class="text-label-md font-label text-light-primary hover:underline">Voltar ao evento</a>
       </div>
     </header>
@@ -176,11 +176,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Activity & Session Info -->
-      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
-        <span id="ativ-vinculo" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Semana MultiRio de Educação 2026</span>
-        <h1 id="ativ-nome" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Oficina de Fotografia</h1>
-        <p id="ativ-sessao" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant tabular-nums">15/10/2026 • 14h00 às 16h00 (marcação aberta até 16h30)</p>
+      <!-- Activity & Session Info with Image Header -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+        <div class="w-full h-32 bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-center p-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3B3Hn-BqJLwgqFetAwyqREPnaldImRSob_qK8pP0sHD0WsVR-EgPECaX4JoPqAv8GE88loC8zzuVOyfERdKTn6eQMFiJWPMLXxINTxezckI_PczjxxUEnJa24z9WDWIDm_nb2nHi4lonPxwNMf10Zof--VtjPLKbu-BBjOLzoeIw4f_xSnv3RJr_ihgrfOoVl_BQU7DuzECadq5KWrbEZc7kmVFI86aj9dTM5GXJvLJTM4yJIYkKULlRPsXoQ46AQwgNcQ1k" alt="Imagem da atividade" class="h-full w-auto object-contain">
+        </div>
+        <div class="p-gutter-md flex flex-col gap-0.5">
+          <span id="ativ-vinculo" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Semana MultiRio de Educação 2026</span>
+          <h1 id="ativ-nome" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Oficina de Fotografia</h1>
+          <p id="ativ-sessao" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant tabular-nums">15/10/2026 • 14h00 às 16h00 (marcação aberta até 16h30)</p>
+        </div>
       </section>
 
       <!-- Form State -->

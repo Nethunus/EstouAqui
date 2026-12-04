@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Administrador;
 use App\Models\User;
 
 return [
@@ -40,7 +41,7 @@ return [
     'guards' => [
         'web' => [
             'driver' => 'session',
-            'provider' => 'users',
+            'provider' => 'administradores',
         ],
     ],
 
@@ -62,6 +63,11 @@ return [
     */
 
     'providers' => [
+        'administradores' => [
+            'driver' => 'eloquent',
+            'model' => Administrador::class,
+        ],
+
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),

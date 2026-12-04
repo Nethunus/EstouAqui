@@ -6,7 +6,7 @@ O sistema registra o comparecimento a atividades. Conforme a configuração da a
 
 | Conceito | Regra |
 | --- | --- |
-| Evento | Agrupa atividades e pode oferecer certificado próprio. |
+| Evento | Agrupa atividades e pode oferecer certificado próprio. As datas e os horários pertencem às sessões das atividades vinculadas. |
 | Atividade | Pode ser independente ou pertencer a um evento. O organizador configura a modalidade de presença no cadastro da atividade. |
 | Sessão | É uma realização da atividade, com data, horário de início e duração. Uma atividade pode ter uma ou várias sessões, inclusive em horários diferentes do mesmo dia. |
 | Presença simples | A pessoa marca presença sem informar nome ou e-mail. O objetivo é contar comparecimentos. Se a pergunta estatística estiver habilitada, o formulário também apresenta essa pergunta. |
@@ -15,13 +15,27 @@ O sistema registra o comparecimento a atividades. Conforme a configuração da a
 | Pergunta estatística | É uma lista de opções que pode acompanhar qualquer uma das três modalidades. Sua ativação é independente da modalidade. |
 | Certificado | Atividades e eventos podem dar direito a certificado. A solicitação é automática quando o participante cumpre os critérios de presença descritos abaixo. |
 
-### Datas e horários da atividade
+### Cadastro, imagens e horários
+
+O evento tem título obrigatório. O cadastro e a listagem administrativa do evento dispensam datas próprias de início e término.
+
+Na área administrativa, o organizador consulta os eventos cadastrados e filtra a lista pelo título e pela configuração de certificado. Alterar o título ou a imagem preserva o endereço público do evento. A exclusão permanente exige confirmação e só é permitida quando o evento está sem atividades vinculadas e sem certificado configurado.
+
+O organizador pode selecionar uma imagem ou logotipo opcional para cada evento ou atividade, inclusive para atividades independentes. O cadastro oferece prévia e permite retirar a imagem selecionada. Quando configurada, a imagem do evento aparece no card da página pública do evento. A imagem da atividade aparece em seu card na lista pública de atividades abertas do evento e na página de registro de presença da atividade. A marcação de presença funciona também sem imagem.
 
 No cadastro da atividade, a seção **Datas e horários** reúne as realizações previstas. O organizador informa a data, o horário de início e a duração. Para incluir outra realização da mesma atividade, usa o botão **Adicionar data e horário**.
 
 Por exemplo, a Oficina de Fotografia oferecida das 9h às 11h e das 14h às 16h é uma única atividade com duas sessões. Quem participa pela manhã marca presença no primeiro horário.
 
 ### Área administrativa e relatórios de presença
+
+O cadastro de usuário solicita apenas nome e e-mail. Todo usuário cadastrado é administrador.
+
+Uma conta ativa usa **Esqueci a senha** tanto no primeiro acesso quanto para recuperar a senha. O link enviado ao e-mail cadastrado expira em 30 minutos e pode ser usado uma única vez. A senha deve ter pelo menos oito caracteres, uma letra maiúscula e um número.
+
+O atalho **Trocar senha** permite que o administrador autenticado altere a senha da própria conta informando a senha atual, a nova senha e a confirmação. A alteração invalida sessões e links de recuperação anteriores. O administrador entra novamente usando a nova senha.
+
+No gerenciamento de administradores, cada conta tem um e-mail único. O cadastro libera o primeiro acesso e a conta aparece como pendente até o titular definir a senha. Um administrador pode editar dados, ativar contas, desativar outras contas e enviar o link de recuperação para contas habilitadas. A desativação da própria conta exige outro administrador. Alterar o e-mail ou desativar uma conta invalida seu link de recuperação anterior.
 
 O sistema exige login para acessar a área administrativa na rota `/administrador`. Todas as contas administrativas têm acesso a todas as funções, inclusive à gestão de contas e aos relatórios com dados identificados. Nenhuma página pública, inclusive de confirmação ou erro, deve mencionar ou oferecer acesso à administração. Nessa área, o organizador cadastra eventos e atividades e consulta relatórios de presença em dois níveis.
 
@@ -69,9 +83,11 @@ O certificado do evento é configurado independentemente da modalidade das ativi
 | Configuração | Critério individual |
 | --- | --- |
 | Atividade com certificado | Usar a modalidade Presença certificada. Configurar quantas sessões distintas devem ser confirmadas, de uma até o total de sessões previstas. Ao atingir o mínimo, a pessoa tem direito a um certificado da atividade. Para horários alternativos da mesma oficina, o organizador pode configurar uma sessão. |
-| Evento com certificado | Informar o percentual mínimo obrigatório, maior que 0% e até 100%. Todas as atividades vinculadas de presença identificada ou certificada entram automaticamente no cálculo, sem seleção manual. Para habilitar o certificado, deve existir pelo menos uma atividade dessas modalidades. Uma atividade pode contar mesmo sem oferecer certificado próprio. |
+| Evento com certificado | O organizador pode habilitar o certificado ao criar ou editar o evento e vincular atividades depois. A configuração exige o código do modelo e um percentual mínimo maior que 0% e até 100%. Todas as atividades vinculadas de presença identificada ou certificada entram automaticamente no cálculo, inclusive as que não oferecem certificado próprio. |
 
 Para o evento, cada atividade identificada ou certificada vinculada tem o mesmo peso. Uma presença confirmada em qualquer sessão da atividade dá um crédito ao participante, independentemente da meta do certificado próprio da atividade. Com o mesmo e-mail validado, duas sessões da mesma atividade continuam valendo um crédito. O participante se qualifica quando **100 × atividades com presença confirmada ≥ percentual mínimo × total de atividades identificadas ou certificadas do evento**. A comparação usa os valores exatos, inclusive no limite. Atividades simples ficam fora do numerador e do denominador. Uma confirmação pendente não dá crédito ao participante e não altera o denominador.
+
+O cálculo de elegibilidade do evento começa quando existe pelo menos uma atividade vinculada de presença identificada ou certificada. Com zero atividades elegíveis, o certificado permanece configurado e nenhuma solicitação é gerada. Após a primeira solicitação, o certificado continua habilitado e usa o mesmo modelo para preservar o histórico.
 
 O Estou Aqui verifica os dois critérios a cada confirmação válida, inclusive quando a confirmação ocorre após o encerramento da marcação. Ao atingir a meta, registra uma única solicitação por modelo e e-mail normalizado, mesmo com confirmações simultâneas. Os dois certificados são cumulativos quando os respectivos critérios forem atendidos. Uma falha no emissor mantém a presença confirmada.
 
