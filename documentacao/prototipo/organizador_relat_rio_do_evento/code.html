@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório do Evento — Organizador | Estou Aqui MultiRio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#0F5122',
+        'warning': '#8F4B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#6B3800',
+        'light-primary': '#0036A3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#005CA9',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#A43E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#581E00',
+        'light-tertiary': '#7F005D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD8EA',
+        'light-on-tertiary-container': '#3C002A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FA',
+        'light-surface-container': '#ECEDF5',
+        'light-surface-container-high': '#E7E8EF',
+        'light-surface-container-highest': '#E1E2E9',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DDE2EF',
+        'light-on-surface-variant': '#414751',
+        'light-outline': '#727782',
+        'light-outline-variant': '#C1C6D3',
+        'light-inverse-surface': '#2E3036',
+        'light-inverse-on-surface': '#EFF0F7',
+        'light-inverse-primary': '#A5C8FF',
+        'dark-primary': '#A5C8FF',
+        'dark-on-primary': '#00315E',
+        'dark-primary-container': '#005CA9',
+        'dark-on-primary-container': '#BCD5FF',
+        'dark-secondary': '#FFB596',
+        'dark-on-secondary': '#581E00',
+        'dark-secondary-container': '#BF4A01',
+        'dark-on-secondary-container': '#FFF1ED',
+        'dark-tertiary': '#FFAED9',
+        'dark-on-tertiary': '#610046',
+        'dark-tertiary-container': '#860B63',
+        'dark-on-tertiary-container': '#FFD8EA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E1E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0B0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A2F',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E1E2E9',
+        'dark-surface-variant': '#414751',
+        'dark-on-surface-variant': '#C1C6D3',
+        'dark-outline': '#8B919C',
+        'dark-outline-variant': '#414751',
+        'dark-inverse-surface': '#E1E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#0A5FAC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Admin Shell Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../hub-prototipo/InicioPrototipo.html" class="flex items-center gap-gutter-sm" aria-label="Voltar ao início do protótipo">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAvk264qvbR1syztvHmXslUjwNp-jkiUaHX5z30h_JfdP8Fh-IS3OOPTpPSAbihy0Jx_6gk5Jci3f990IUbZU-kadS4MhYw7cMM_Z8TUZw8QiDaNdXSPxYpTlhkxGLJpM70wa6ShwMH9fs97y7hgsZ3pUuron5qSqSRtQ7r90VRIrGIsd0ppo16zKctYusBIZnqffWQlg7kJTkuNKM5fn2Ropkt1dO9qgRy0EDbiDGdAwh5uVhHzLLIEk" alt="Estou Aqui" class="h-8 w-auto object-contain">
+          </a>
+          <nav aria-label="Navegação administrativa" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="../admin-eventos/EventosLista.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+              <span data-design-text-token="label-lg">Eventos</span>
+            </a>
+            <a href="../admin-atividades/AtividadesLista.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+              <span data-design-text-token="label-lg">Atividades</span>
+            </a>
+            <a href="../admin-relatorio-evento/RelatorioEvento.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container text-light-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Relatórios</span>
+            </a>
+            <a href="../admin-administradores/Administradores.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+              <span data-design-text-token="label-lg">Administradores</span>
+            </a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">account_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Carolina Mendes</span>
+          </div>
+          <a href="../admin-trocar-senha/TrocarSenha.html" title="Trocar senha" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span data-design-text-token="label-md" class="hidden lg:inline">Trocar senha</span>
+          </a>
+          <a href="../admin-login/Login.html" title="Sair do painel" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md" class="hidden sm:inline">Sair</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Header & Subnav -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Relatório do evento • Acesso restrito ao organizador</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Semana MultiRio de Educação 2026</h1>
+        </div>
+        <a href="../admin-relatorio-atividade/RelatorioAtividade.html" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg w-fit">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_agenda</span>
+          <span data-design-text-token="label-lg">Ver relatório por atividade</span>
+        </a>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md" aria-label="Resumo do evento">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Total geral de comparecimentos</span>
+          <span id="kpi-total" data-design-text-token="display-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">148</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Soma de presenças confirmadas e simples</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Identificados distintos</span>
+          <span data-design-text-token="display-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">42</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Apurados por e-mail validado</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Elegíveis ao certificado (≥ 75%)</span>
+          <span id="kpi-elegiveis" data-design-text-token="display-lg" class="font-headline text-headline-lg text-success tabular-nums">18</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Modelo <code class="font-mono text-mono-md">EV-MR26</code></span>
+        </article>
+        <article class="bg-warning-container/40 border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container">Confirmações pendentes</span>
+          <span data-design-text-token="display-lg" class="font-headline text-headline-lg text-on-warning-container tabular-nums">3</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-on-warning-container">Exibidas em separado (sem crédito)</span>
+        </article>
+      </section>
+
+      <!-- Demo Scenario Banner: Ana 50% -> 75% -->
+      <section class="bg-light-surface-container-low border border-light-primary/30 rounded-md p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-gutter-xs text-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">Cenário de demonstração — Progresso da Ana Paula Silva</h2>
+          </div>
+          <p id="ana-desc" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+            Atualmente Ana confirmou 2 sessões da <strong>Oficina de Fotografia</strong> (já atende ao certificado próprio <code class="font-mono text-mono-md">OF-FOT26</code>) e 1 sessão da <strong>Palestra: Mídias na Sala de Aula</strong> = <strong>2/4 atividades (50%)</strong>.
+          </p>
+        </div>
+        <button id="btn-simular-ana" type="button" onclick="simularTerceiraAna()" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_task</span>
+          <span data-design-text-token="label-lg">Simular 3ª atividade da Ana (75%)</span>
+        </button>
+      </section>
+
+      <!-- Comparecimentos por atividade -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Comparecimentos por atividade</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Atividade</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Modalidade</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Conta no evento?</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Comparecimentos</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-medium text-body-md"><a href="../admin-relatorio-atividade/RelatorioAtividade.html" class="text-light-primary hover:underline">Oficina de Fotografia (2 sessões)</a></td>
+                <td class="px-gutter-md py-gutter-sm text-body-sm">Certificada</td>
+                <td class="px-gutter-md py-gutter-sm text-body-sm text-success font-medium">Sim (1 crédito)</td>
+                <td class="px-gutter-md py-gutter-sm text-body-md tabular-nums">34 (28 distintos)</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-medium text-body-md">Palestra: Mídias na Sala de Aula</td>
+                <td class="px-gutter-md py-gutter-sm text-body-sm">Identificada</td>
+                <td class="px-gutter-md py-gutter-sm text-body-sm text-success font-medium">Sim (1 crédito)</td>
+                <td class="px-gutter-md py-gutter-sm text-body-md tabular-nums">38</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-medium text-body-md">Roda de Conversa: Cinema e Currículo</td>
+                <td class="px-gutter-md py-gutter-sm text-body-sm">Identificada</td>
+                <td class="px-gutter-md py-gutter-sm text-body-sm text-success font-medium">Sim (1 crédito)</td>
+                <td class="px-gutter-md py-gutter-sm text-body-md tabular-nums">24</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-medium text-body-md">Laboratório de Podcast Escolar</td>
+                <td class="px-gutter-md py-gutter-sm text-body-sm">Identificada</td>
+                <td class="px-gutter-md py-gutter-sm text-body-sm text-success font-medium">Sim (1 crédito)</td>
+                <td id="comp-podcast" class="px-gutter-md py-gutter-sm text-body-md tabular-nums">20</td>
+              </tr>
+              <tr class="bg-light-surface-container-low/50">
+                <td class="px-gutter-md py-gutter-sm font-medium text-body-md">Mostra Aberta de Vídeos</td>
+                <td class="px-gutter-md py-gutter-sm text-body-sm">Presença simples</td>
+                <td class="px-gutter-md py-gutter-sm text-body-sm text-light-on-surface-variant">Não (fora do cálculo)</td>
+                <td class="px-gutter-md py-gutter-sm text-body-md tabular-nums">32 presenças registradas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Progresso Individual e Integração Certificados MultiRio -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Progresso individual e integração — Certificados MultiRio</h2>
+          <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
+            A API atual (<code class="font-mono text-mono-md">POST /api/v1/destinatarios/importar</code>) cadastra destinatários. Emissão e envio automáticos são etapas simuladas neste protótipo, dependentes da evolução do Certificados MultiRio.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Participante (restrito)</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Frequência</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Elegibilidade</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Andamento da integração</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <!-- Ana Paula Silva -->
+              <tr>
+                <td class="px-gutter-md py-gutter-md">
+                  <div class="font-medium text-body-md">Ana Paula Silva</div>
+                  <div class="text-body-sm text-light-on-surface-variant">ana.silva@rioeduca.net</div>
+                </td>
+                <td id="ana-freq" class="px-gutter-md py-gutter-md text-body-md tabular-nums">2/4 (50%)</td>
+                <td id="ana-eleg" class="px-gutter-md py-gutter-md">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-md">Em progresso (evento)</span>
+                </td>
+                <td id="ana-integ" class="px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md w-fit">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                      Oficina (OF-FOT26): E-mail enviado
+                    </span>
+                    <span class="text-body-sm text-light-on-surface-variant">Evento (EV-MR26): aguardando 3ª atividade</span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Bruno Costa: Destinatário cadastrado (emissão pendente) -->
+              <tr>
+                <td class="px-gutter-md py-gutter-md">
+                  <div class="font-medium text-body-md">Bruno Costa</div>
+                  <div class="text-body-sm text-light-on-surface-variant">bruno.costa@rioeduca.net</div>
+                </td>
+                <td class="px-gutter-md py-gutter-md text-body-md tabular-nums">4/4 (100%)</td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+                    Atingiu o mínimo
+                  </span>
+                </td>
+                <td class="px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md w-fit">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">how_to_reg</span>
+                      Destinatário cadastrado
+                    </span>
+                    <span class="text-body-sm text-light-on-surface-variant">Importado via API (201) • Emissão pendente (simulada)</span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Carla Mendes: Certificado emitido (envio pendente) -->
+              <tr>
+                <td class="px-gutter-md py-gutter-md">
+                  <div class="font-medium text-body-md">Carla Mendes</div>
+                  <div class="text-body-sm text-light-on-surface-variant">carla.mendes@rioeduca.net</div>
+                </td>
+                <td class="px-gutter-md py-gutter-md text-body-md tabular-nums">3/4 (75%)</td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+                    Atingiu o mínimo
+                  </span>
+                </td>
+                <td class="px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-md w-fit">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">workspace_premium</span>
+                      Certificado emitido (EV-MR26)
+                    </span>
+                    <span class="text-body-sm text-light-on-surface-variant">Envio de e-mail pendente (etapa simulada)</span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Diego Ferreira: Pendência 409 -->
+              <tr>
+                <td class="px-gutter-md py-gutter-md">
+                  <div class="font-medium text-body-md">Diego Ferreira</div>
+                  <div class="text-body-sm text-light-on-surface-variant">diego.ferreira@rioeduca.net</div>
+                </td>
+                <td class="px-gutter-md py-gutter-md text-body-md tabular-nums">3/4 (75%)</td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+                    Atingiu o mínimo
+                  </span>
+                </td>
+                <td class="px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md w-fit">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+                      Pendência (409 Divergência)
+                    </span>
+                    <span class="text-body-sm text-light-on-error-container">Motivo: nome no modelo EV-MR26 diverge do cadastro anterior. Exige revisão.</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Confirmações pendentes em separado -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Confirmações de e-mail pendentes (em separado)</h2>
+        <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Registros enviados dentro do prazo da sessão que ainda aguardam clique no link de validação. Não contam para frequência nem certificação.</p>
+        <div class="divide-y divide-light-outline-variant border border-light-outline-variant rounded-md">
+          <div class="p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-medium text-body-md">Fernanda Lima</span>
+              <span class="text-body-sm text-light-on-surface-variant ml-2">fernanda.lima@rioeduca.net • Palestra: Mídias na Sala de Aula</span>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+              Aguardando confirmação
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    var anaAtualizada = false;
+    function simularTerceiraAna() {
+      if (anaAtualizada) return;
+      anaAtualizada = true;
+      document.getElementById('kpi-total').textContent = '149';
+      document.getElementById('kpi-elegiveis').textContent = '19';
+      document.getElementById('comp-podcast').textContent = '21';
+      document.getElementById('ana-freq').textContent = '3/4 (75%)';
+      document.getElementById('ana-eleg').innerHTML = '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>Atingiu o mínimo</span>';
+      document.getElementById('ana-integ').innerHTML = '<div class="flex flex-col gap-1"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md w-fit"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>Oficina (OF-FOT26): E-mail enviado</span><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md w-fit"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>Evento (EV-MR26): E-mail enviado</span></div>';
+      document.getElementById('ana-desc').innerHTML = 'Ana confirmou a 3ª atividade (<strong>Laboratório de Podcast Escolar</strong>) e atingiu <strong>3/4 (75%)</strong>! Os dois certificados (<code class="font-mono text-mono-md">OF-FOT26</code> e <code class="font-mono text-mono-md">EV-MR26</code>) foram solicitados com modelos distintos.';
+      var btn = document.getElementById('btn-simular-ana');
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+      btn.querySelector('[data-design-text-token]').textContent = '3ª atividade confirmada (75%)';
+    }
+  </script>
+
+
+</body></html>

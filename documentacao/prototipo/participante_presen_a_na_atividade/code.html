@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar Presença — Estou Aqui MultiRio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#0F5122',
+        'warning': '#8F4B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#6B3800',
+        'light-primary': '#0036A3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#005CA9',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#A43E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#581E00',
+        'light-tertiary': '#7F005D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD8EA',
+        'light-on-tertiary-container': '#3C002A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FA',
+        'light-surface-container': '#ECEDF5',
+        'light-surface-container-high': '#E7E8EF',
+        'light-surface-container-highest': '#E1E2E9',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DDE2EF',
+        'light-on-surface-variant': '#414751',
+        'light-outline': '#727782',
+        'light-outline-variant': '#C1C6D3',
+        'light-inverse-surface': '#2E3036',
+        'light-inverse-on-surface': '#EFF0F7',
+        'light-inverse-primary': '#A5C8FF',
+        'dark-primary': '#A5C8FF',
+        'dark-on-primary': '#00315E',
+        'dark-primary-container': '#005CA9',
+        'dark-on-primary-container': '#BCD5FF',
+        'dark-secondary': '#FFB596',
+        'dark-on-secondary': '#581E00',
+        'dark-secondary-container': '#BF4A01',
+        'dark-on-secondary-container': '#FFF1ED',
+        'dark-tertiary': '#FFAED9',
+        'dark-on-tertiary': '#610046',
+        'dark-tertiary-container': '#860B63',
+        'dark-on-tertiary-container': '#FFD8EA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E1E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0B0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A2F',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E1E2E9',
+        'dark-surface-variant': '#414751',
+        'dark-on-surface-variant': '#C1C6D3',
+        'dark-outline': '#8B919C',
+        'dark-outline-variant': '#414751',
+        'dark-inverse-surface': '#E1E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#0A5FAC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col items-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile-first Public Header -->
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-md mx-auto px-gutter-md h-14 flex items-center justify-between">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAvk264qvbR1syztvHmXslUjwNp-jkiUaHX5z30h_JfdP8Fh-IS3OOPTpPSAbihy0Jx_6gk5Jci3f990IUbZU-kadS4MhYw7cMM_Z8TUZw8QiDaNdXSPxYpTlhkxGLJpM70wa6ShwMH9fs97y7hgsZ3pUuron5qSqSRtQ7r90VRIrGIsd0ppo16zKctYusBIZnqffWQlg7kJTkuNKM5fn2Ropkt1dO9qgRy0EDbiDGdAwh5uVhHzLLIEk" alt="Estou Aqui — MultiRio" class="h-7 w-auto object-contain">
+        <a href="../participante-evento/AcessoEvento.html" class="text-label-md font-label text-light-primary hover:underline">Voltar ao evento</a>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-md mx-auto px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Prototype Scenario Switcher (6 combinations + closed) -->
+      <section class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-xs" aria-label="Simulador de combinações do formulário">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Testar 6 combinações no protótipo:</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="selecionarCenario(&#39;cert_stat&#39;, this)" class="cen-btn px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">Certificada + Estatística</button>
+          <button type="button" onclick="selecionarCenario(&#39;cert_sem&#39;, this)" class="cen-btn px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Certificada</button>
+          <button type="button" onclick="selecionarCenario(&#39;id_stat&#39;, this)" class="cen-btn px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Identificada + Estatística</button>
+          <button type="button" onclick="selecionarCenario(&#39;id_sem&#39;, this)" class="cen-btn px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Identificada</button>
+          <button type="button" onclick="selecionarCenario(&#39;simp_stat&#39;, this)" class="cen-btn px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Simples + Estatística</button>
+          <button type="button" onclick="selecionarCenario(&#39;simp_sem&#39;, this)" class="cen-btn px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Simples</button>
+          <button type="button" onclick="selecionarCenario(&#39;encerrada&#39;, this)" class="cen-btn px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-label text-label-md">Prazo encerrado</button>
+        </div>
+      </section>
+
+      <!-- Activity & Session Info -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+        <span id="ativ-vinculo" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Semana MultiRio de Educação 2026</span>
+        <h1 id="ativ-nome" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Oficina de Fotografia</h1>
+        <p id="ativ-sessao" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant tabular-nums">15/10/2026 • 14h00 às 16h00 (marcação aberta até 16h30)</p>
+      </section>
+
+      <!-- Form State -->
+      <form id="presenca-form" onsubmit="enviarPresenca(event)" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Identified / Certified Fields -->
+        <div id="campos-identificada" class="flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-xs p-gutter-sm rounded bg-light-surface-container-low text-body-sm text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-light-primary text-[18px] shrink-0 mt-0.5" aria-hidden="true">mark_email_read</span>
+            <span id="aviso-email-texto" data-design-text-token="body-sm">Sua presença será confirmada por um link de uso único enviado para o seu e-mail.</span>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span id="label-nome" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Nome para impressão no certificado</span>
+            <input id="input-nome" type="text" value="Ana Paula Silva" required class="w-full min-h-[44px] px-gutter-md rounded border border-light-outline bg-light-surface-container-lowest text-body-lg">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">E-mail</span>
+            <input id="input-email" type="email" inputmode="email" value="ana.silva@rioeduca.net" required class="w-full min-h-[44px] px-gutter-md rounded border border-light-outline bg-light-surface-container-lowest text-body-lg">
+          </label>
+        </div>
+
+        <!-- Simple Mode Notice -->
+        <div id="aviso-simples" class="hidden flex items-start gap-gutter-xs p-gutter-sm rounded bg-light-surface-container-low text-body-sm text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-light-primary text-[18px] shrink-0 mt-0.5" aria-hidden="true">touch_app</span>
+          <span data-design-text-token="body-sm">Presença simples: não é necessário informar nome ou e-mail para registrar sua participação.</span>
+        </div>
+
+        <!-- Statistical Question -->
+        <fieldset id="bloco-estatistica" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+          <legend data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1">Qual é o seu vínculo com a rede? (opcional)</legend>
+          <label class="flex items-center gap-gutter-sm min-h-[40px] px-gutter-sm rounded border border-light-outline-variant cursor-pointer">
+            <input type="radio" name="vinculo" value="Professor(a)" class="text-light-primary">
+            <span data-design-text-token="body-md" class="text-body-md">Professor(a)</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm min-h-[40px] px-gutter-sm rounded border border-light-outline-variant cursor-pointer">
+            <input type="radio" name="vinculo" value="Gestor(a) escolar" class="text-light-primary">
+            <span data-design-text-token="body-md" class="text-body-md">Gestor(a) escolar</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm min-h-[40px] px-gutter-sm rounded border border-light-outline-variant cursor-pointer">
+            <input type="radio" name="vinculo" value="Estudante" class="text-light-primary">
+            <span data-design-text-token="body-md" class="text-body-md">Estudante</span>
+          </label>
+          <label class="flex items-center gap-gutter-sm min-h-[40px] px-gutter-sm rounded border border-light-outline-variant cursor-pointer">
+            <input type="radio" name="vinculo" value="Outro" class="text-light-primary">
+            <span data-design-text-token="body-md" class="text-body-md">Outro</span>
+          </label>
+        </fieldset>
+
+        <button type="submit" class="w-full min-h-[44px] px-gutter-lg rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+          <span data-design-text-token="label-lg">Registrar presença</span>
+        </button>
+
+        <button type="button" onclick="simularExpiracaoNoEnvio()" class="w-full min-h-[40px] px-gutter-md rounded border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+          <span data-design-text-token="label-md">Simular prazo expirado antes do envio</span>
+        </button>
+      </form>
+
+      <!-- State: Aguardando confirmação por e-mail -->
+      <section id="estado-aguardando" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container w-fit font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+          <span>Aguardando confirmação</span>
+        </div>
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Confirme pelo link enviado ao seu e-mail</h2>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+          Enviamos um link de uso único para <strong id="email-exibido">ana.silva@rioeduca.net</strong>. A presença só será contabilizada após a confirmação.
+        </p>
+        <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant bg-light-surface-container-low p-gutter-sm rounded">
+          <strong>Hipótese para validação:</strong> você tem até 24 horas após o envio para abrir o link no e-mail.
+        </p>
+        <button type="button" onclick="simularConfirmacaoEmail()" class="w-full min-h-[44px] px-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+          Simular abertura do link de confirmação
+        </button>
+        <button type="button" onclick="voltarFormulario()" class="w-full min-h-[40px] px-gutter-md rounded border border-light-outline-variant text-light-on-surface font-label text-label-md">
+          Corrigir e-mail e reenviar
+        </button>
+      </section>
+
+      <!-- State: Presença confirmada -->
+      <section id="estado-confirmada" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container w-fit font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+          <span>Presença confirmada</span>
+        </div>
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Tudo certo! Presença registrada</h2>
+        <p id="confirmada-msg" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+          Sua presença em <strong>Oficina de Fotografia</strong> foi confirmada e contabilizada.
+        </p>
+        <a href="../participante-evento/AcessoEvento.html" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">
+          Voltar às atividades do evento
+        </a>
+      </section>
+
+      <!-- State: Marcação encerrada -->
+      <section id="estado-encerrada" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container w-fit font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock_clock</span>
+          <span>Marcação encerrada</span>
+        </div>
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">O prazo para esta sessão expirou</h2>
+        <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+          O horário limite para envio de presença nesta sessão encerrou às 16h30. Não é mais possível registrar novas presenças.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    var cenarioAtual = 'cert_stat';
+
+    function selecionarCenario(tipo, btn) {
+      cenarioAtual = tipo;
+      document.querySelectorAll('.cen-btn').forEach(function(b) {
+        b.className = 'cen-btn px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md';
+      });
+      btn.className = 'cen-btn px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md';
+
+      document.getElementById('estado-aguardando').classList.add('hidden');
+      document.getElementById('estado-confirmada').classList.add('hidden');
+      document.getElementById('estado-encerrada').classList.add('hidden');
+
+      if (tipo === 'encerrada') {
+        document.getElementById('presenca-form').classList.add('hidden');
+        document.getElementById('estado-encerrada').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('presenca-form').classList.remove('hidden');
+      var isSimples = tipo === 'simp_stat' || tipo === 'simp_sem';
+      var isCert = tipo === 'cert_stat' || tipo === 'cert_sem';
+      var hasStat = tipo === 'cert_stat' || tipo === 'id_stat' || tipo === 'simp_stat';
+
+      document.getElementById('campos-identificada').classList.toggle('hidden', isSimples);
+      document.getElementById('aviso-simples').classList.toggle('hidden', !isSimples);
+      document.getElementById('bloco-estatistica').classList.toggle('hidden', !hasStat);
+
+      document.getElementById('input-nome').required = !isSimples;
+      document.getElementById('input-email').required = !isSimples;
+      document.getElementById('label-nome').textContent = isCert ? 'Nome para impressão no certificado' : 'Nome completo';
+
+      if (tipo === 'cert_stat') {
+        document.getElementById('ativ-nome').textContent = 'Oficina de Fotografia';
+      } else if (tipo === 'cert_sem') {
+        document.getElementById('ativ-nome').textContent = 'Seminário Educação Digital';
+      } else if (tipo === 'id_stat') {
+        document.getElementById('ativ-nome').textContent = 'Roda de Conversa: Cinema e Currículo';
+      } else if (tipo === 'id_sem') {
+        document.getElementById('ativ-nome').textContent = 'Palestra: Mídias na Sala de Aula';
+      } else if (tipo === 'simp_stat') {
+        document.getElementById('ativ-nome').textContent = 'Mostra Aberta de Vídeos';
+      } else {
+        document.getElementById('ativ-nome').textContent = 'Atividade Independente Aberta';
+      }
+    }
+
+    function enviarPresenca(e) {
+      e.preventDefault();
+      document.getElementById('presenca-form').classList.add('hidden');
+      if (cenarioAtual !== 'simp_stat' && cenarioAtual !== 'simp_sem') {
+        document.getElementById('email-exibido').textContent = document.getElementById('input-email').value;
+        document.getElementById('estado-aguardando').classList.remove('hidden');
+      } else {
+        document.getElementById('confirmada-msg').textContent = 'Sua presença simples foi registrada sem necessidade de identificação.';
+        document.getElementById('estado-confirmada').classList.remove('hidden');
+      }
+    }
+
+    function simularConfirmacaoEmail() {
+      document.getElementById('estado-aguardando').classList.add('hidden');
+      document.getElementById('confirmada-msg').innerHTML = 'Presença validada por e-mail! Sua participação foi contabilizada para o certificado.';
+      document.getElementById('estado-confirmada').classList.remove('hidden');
+    }
+
+    function voltarFormulario() {
+      document.getElementById('estado-aguardando').classList.add('hidden');
+      document.getElementById('presenca-form').classList.remove('hidden');
+    }
+
+    function simularExpiracaoNoEnvio() {
+      document.getElementById('presenca-form').classList.add('hidden');
+      document.getElementById('estado-encerrada').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

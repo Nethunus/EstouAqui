@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Administrador | Estou Aqui MultiRio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#0F5122',
+        'warning': '#8F4B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#6B3800',
+        'light-primary': '#0036A3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#005CA9',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#A43E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE7',
+        'light-on-secondary-container': '#581E00',
+        'light-tertiary': '#7F005D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD8EA',
+        'light-on-tertiary-container': '#3C002A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D8DAE1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FA',
+        'light-surface-container': '#ECEDF5',
+        'light-surface-container-high': '#E7E8EF',
+        'light-surface-container-highest': '#E1E2E9',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DDE2EF',
+        'light-on-surface-variant': '#414751',
+        'light-outline': '#727782',
+        'light-outline-variant': '#C1C6D3',
+        'light-inverse-surface': '#2E3036',
+        'light-inverse-on-surface': '#EFF0F7',
+        'light-inverse-primary': '#A5C8FF',
+        'dark-primary': '#A5C8FF',
+        'dark-on-primary': '#00315E',
+        'dark-primary-container': '#005CA9',
+        'dark-on-primary-container': '#BCD5FF',
+        'dark-secondary': '#FFB596',
+        'dark-on-secondary': '#581E00',
+        'dark-secondary-container': '#BF4A01',
+        'dark-on-secondary-container': '#FFF1ED',
+        'dark-tertiary': '#FFAED9',
+        'dark-on-tertiary': '#610046',
+        'dark-tertiary-container': '#860B63',
+        'dark-on-tertiary-container': '#FFD8EA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E1E2E9',
+        'dark-surface': '#111318',
+        'dark-surface-dim': '#111318',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0B0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A2F',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E1E2E9',
+        'dark-surface-variant': '#414751',
+        'dark-on-surface-variant': '#C1C6D3',
+        'dark-outline': '#8B919C',
+        'dark-outline-variant': '#414751',
+        'dark-inverse-surface': '#E1E2E9',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#0A5FAC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between px-gutter-md py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top minimal bar -->
+    <header class="max-w-md w-full mx-auto flex items-center justify-between">
+      <a href="../hub-prototipo/InicioPrototipo.html" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary font-label text-label-md transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md">Início do protótipo</span>
+      </a>
+      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-mono-md">
+        <span data-design-text-token="mono-md">/administrador</span>
+      </span>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="max-w-md w-full mx-auto my-auto py-gutter-lg">
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col items-start gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAvk264qvbR1syztvHmXslUjwNp-jkiUaHX5z30h_JfdP8Fh-IS3OOPTpPSAbihy0Jx_6gk5Jci3f990IUbZU-kadS4MhYw7cMM_Z8TUZw8QiDaNdXSPxYpTlhkxGLJpM70wa6ShwMH9fs97y7hgsZ3pUuron5qSqSRtQ7r90VRIrGIsd0ppo16zKctYusBIZnqffWQlg7kJTkuNKM5fn2Ropkt1dO9qgRy0EDbiDGdAwh5uVhHzLLIEk" alt="Estou Aqui MultiRio" class="h-10 w-auto object-contain">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">Acesso do administrador</h1>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant text-pretty">Entre com seu e-mail institucional para gerenciar eventos, atividades e relatórios.</p>
+          </div>
+        </div>
+
+        <!-- Inline feedback alert -->
+        <div id="login-erro" role="alert" class="hidden rounded-md border border-light-error/30 bg-light-error-container/70 p-gutter-md flex items-start gap-gutter-sm text-light-on-error-container">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <span id="login-erro-texto" data-design-text-token="body-sm" class="text-body-sm">Informe um e-mail institucional válido e sua senha para continuar.</span>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="login-email" class="font-label text-label-md text-light-on-surface">
+              <span data-design-text-token="label-md">E-mail institucional</span>
+            </label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+              <input id="login-email" name="email" type="email" value="carolina.mendes@multirio.rio.br" autocomplete="email" placeholder="nome@multirio.rio.br" required class="w-full min-h-[44px] pl-10 pr-gutter-md rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="login-senha" class="font-label text-label-md text-light-on-surface">
+                <span data-design-text-token="label-md">Senha</span>
+              </label>
+              <a href="../admin-esqueci-senha/EsqueciSenha.html" class="font-label text-label-md text-light-primary hover:underline">
+                <span data-design-text-token="label-md">Esqueci a senha</span>
+              </a>
+            </div>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-senha" name="senha" type="password" value="MultiRio@2026" autocomplete="current-password" placeholder="Digite sua senha" required class="w-full min-h-[44px] pl-10 pr-11 rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" onclick="alternarSenha(&#39;login-senha&#39;, this)" aria-label="Mostrar ou ocultar senha" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-gutter-sm min-h-[36px] cursor-pointer">
+            <input type="checkbox" checked class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary">
+            <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Manter sessão ativa neste navegador</span>
+          </label>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Entrar no painel</span>
+          </button>
+        </form>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm text-body-sm text-light-on-surface-variant">
+          <span data-design-text-token="body-sm">Precisa de acesso?</span>
+          <a href="../admin-administradores/Administradores.html" class="font-label text-label-md text-light-primary hover:underline">
+            <span data-design-text-token="label-md">Solicitar a um administrador</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="max-w-md w-full mx-auto text-center">
+      <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">MultiRio • Prefeitura da Cidade do Rio de Janeiro</p>
+    </footer>
+  </div>
+
+  <script>
+    function alternarSenha(inputId, btn) {
+      var input = document.getElementById(inputId);
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var email = document.getElementById('login-email').value.trim();
+      var senha = document.getElementById('login-senha').value;
+      var erro = document.getElementById('login-erro');
+      if (!email || !email.includes('@') || senha.length < 4) {
+        erro.classList.remove('hidden');
+        return;
+      }
+      erro.classList.add('hidden');
+      window.location.href = '../admin-eventos/EventosLista.html';
+    });
+  </script>
+
+
+</body></html>
